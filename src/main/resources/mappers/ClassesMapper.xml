@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssm.demo.mapper.ClassesMapper">
+
+  <resultMap id="ClassesResultMap" type="com.ssm.demo.domain.Classes">
+    <id column="cId" jdbcType="INTEGER" property="cId"/>
+    <result column="className" jdbcType="VARCHAR" property="className"/>
+    <result column="classCode" jdbcType="VARCHAR" property="classCode"/>
+    <result column="location" jdbcType="VARCHAR" property="location"/>
+  </resultMap>
+
+  <resultMap id="ClassesVOResultMap" type="com.ssm.demo.vo.ClassesVO">
+    <id column="cId" jdbcType="INTEGER" property="cId"/>
+    <result column="className" jdbcType="VARCHAR" property="className"/>
+    <result column="classCode" jdbcType="VARCHAR" property="classCode"/>
+    <result column="location" jdbcType="VARCHAR" property="location"/>
+    <result column="studentCount" jdbcType="INTEGER" property="studentCount"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    c.cId, c.className, c.classCode, c.location
+  </sql>
+
+  <!-- 分页 + 关键字查询，子查询统计班级学生人数 -->
+  <select id="selectByPage" resultMap="ClassesVOResultMap">
+    select c.cId, c.className, c.classCode, c.location,
+           (select count(*) from student s where s.cId = c.cId) as studentCount
+    from classes c
+    <where>
+      <if test="keyword != null and keyword != ''">
+        (c.className like concat('%', #{keyword}, '%')
+          or c.classCode like concat('%', #{keyword}, '%')
+          or c.location like concat('%', #{keyword}, '%'))
+      </if>
+    </where>
+    order by c.cId
+  </select>
+
+  <!-- 下拉选项 -->
+  <select id="selectAll" resultMap="ClassesResultMap">
+    select <include refid="Base_Column_List"/>
+    from classes c
+    order by c.cId
+  </select>
+
+  <select id="selectById" parameterType="java.lang.Integer" resultMap="ClassesResultMap">
+    select <include refid="Base_Column_List"/>
+    from classes c
+    where c.cId = #{cId,jdbcType=INTEGER}
+  </select>
+
+  <insert id="insert" parameterType="com.ssm.demo.domain.Classes"
+          useGeneratedKeys="true" keyProperty="cId" keyColumn="cId">
+    insert into classes (className, classCode, location)
+    values (#{className,jdbcType=VARCHAR}, #{classCode,jdbcType=VARCHAR}, #{location,jdbcType=VARCHAR})
+  </insert>
+
+  <update id="updateById" parameterType="com.ssm.demo.domain.Classes">
+    update classes
+    set className = #{className,jdbcType=VARCHAR},
+        classCode = #{classCode,jdbcType=VARCHAR},
+        location = #{location,jdbcType=VARCHAR}
+    where cId = #{cId,jdbcType=INTEGER}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.Integer">
+    delete from classes where cId = #{cId,jdbcType=INTEGER}
+  </delete>
+</mapper>

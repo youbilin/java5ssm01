@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssm.demo.mapper.StudentMapper">
+
+  <resultMap id="StudentVOResultMap" type="com.ssm.demo.vo.StudentVO">
+    <id column="stuId" jdbcType="VARCHAR" property="stuId"/>
+    <result column="stuName" jdbcType="VARCHAR" property="stuName"/>
+    <result column="age" jdbcType="INTEGER" property="age"/>
+    <result column="tel" jdbcType="VARCHAR" property="tel"/>
+    <result column="sex" jdbcType="CHAR" property="sex"/>
+    <result column="address" jdbcType="VARCHAR" property="address"/>
+    <result column="cId" jdbcType="INTEGER" property="cId"/>
+    <result column="className" jdbcType="VARCHAR" property="className"/>
+  </resultMap>
+
+  <!-- 分页 + 关键字 + 班级筛选，左连接班级表带出班级名称 -->
+  <select id="selectByPage" resultMap="StudentVOResultMap">
+    select s.stuId, s.stuName, s.age, s.tel, s.sex, s.address, s.cId, c.className
+    from student s
+    left join classes c on s.cId = c.cId
+    <where>
+      <if test="keyword != null and keyword != ''">
+        (s.stuId like concat('%', #{keyword}, '%')
+          or s.stuName like concat('%', #{keyword}, '%')
+          or s.tel like concat('%', #{keyword}, '%')
+          or s.address like concat('%', #{keyword}, '%'))
+      </if>
+      <if test="cId != null">
+        and s.cId = #{cId,jdbcType=INTEGER}
+      </if>
+    </where>
+    order by s.stuId
+  </select>
+
+  <select id="selectById" parameterType="java.lang.String" resultMap="StudentVOResultMap">
+    select s.stuId, s.stuName, s.age, s.tel, s.sex, s.address, s.cId, c.className
+    from student s
+    left join classes c on s.cId = c.cId
+    where s.stuId = #{stuId,jdbcType=VARCHAR}
+  </select>
+
+  <insert id="insert" parameterType="com.ssm.demo.domain.Student">
+    insert into student (stuId, stuName, age, tel, sex, address, cId)
+    values (#{stuId,jdbcType=VARCHAR}, #{stuName,jdbcType=VARCHAR}, #{age,jdbcType=INTEGER},
+            #{tel,jdbcType=VARCHAR}, #{sex,jdbcType=CHAR}, #{address,jdbcType=VARCHAR}, #{cId,jdbcType=INTEGER})
+  </insert>
+
+  <update id="updateById" parameterType="com.ssm.demo.domain.Student">
+    update student
+    set stuName = #{stuName,jdbcType=VARCHAR},
+        age = #{age,jdbcType=INTEGER},
+        tel = #{tel,jdbcType=VARCHAR},
+        sex = #{sex,jdbcType=CHAR},
+        address = #{address,jdbcType=VARCHAR},
+        cId = #{cId,jdbcType=INTEGER}
+    where stuId = #{stuId,jdbcType=VARCHAR}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.String">
+    delete from student where stuId = #{stuId,jdbcType=VARCHAR}
+  </delete>
+
+  <select id="countByCId" parameterType="java.lang.Integer" resultType="int">
+    select count(*) from student where cId = #{cId,jdbcType=INTEGER}
+  </select>
+</mapper>

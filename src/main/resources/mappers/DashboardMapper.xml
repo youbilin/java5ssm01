@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssm.demo.mapper.DashboardMapper">
+
+  <resultMap id="DeptStatResultMap" type="com.ssm.demo.vo.DeptStatVO">
+    <result column="deptId" jdbcType="INTEGER" property="deptId"/>
+    <result column="deptName" jdbcType="VARCHAR" property="deptName"/>
+    <result column="empCount" jdbcType="BIGINT" property="empCount"/>
+    <result column="totalSalary" jdbcType="DECIMAL" property="totalSalary"/>
+    <result column="avgSalary" jdbcType="DECIMAL" property="avgSalary"/>
+  </resultMap>
+
+  <resultMap id="ClassStatResultMap" type="com.ssm.demo.vo.ClassStatVO">
+    <result column="cId" jdbcType="INTEGER" property="cId"/>
+    <result column="className" jdbcType="VARCHAR" property="className"/>
+    <result column="classCode" jdbcType="VARCHAR" property="classCode"/>
+    <result column="studentCount" jdbcType="BIGINT" property="studentCount"/>
+  </resultMap>
+
+  <resultMap id="GenderStatResultMap" type="com.ssm.demo.vo.GenderStatVO">
+    <result column="male" jdbcType="BIGINT" property="male"/>
+    <result column="female" jdbcType="BIGINT" property="female"/>
+  </resultMap>
+
+  <select id="countUsers" resultType="long">
+    select count(*) from userinfo
+  </select>
+
+  <select id="countClasses" resultType="long">
+    select count(*) from classes
+  </select>
+
+  <select id="countStudents" resultType="long">
+    select count(*) from student
+  </select>
+
+  <select id="countDepts" resultType="long">
+    select count(*) from dept
+  </select>
+
+  <select id="countEmps" resultType="long">
+    select count(*) from emp
+  </select>
+
+  <select id="sumSalary" resultType="java.math.BigDecimal">
+    select coalesce(sum(emp_salary), 0) from emp
+  </select>
+
+  <select id="avgSalary" resultType="java.math.BigDecimal">
+    select round(coalesce(avg(emp_salary), 0), 2) from emp
+  </select>
+
+  <select id="selectDeptStats" resultMap="DeptStatResultMap">
+    select d.dept_id as deptId,
+           d.dept_name as deptName,
+           count(e.emp_id) as empCount,
+           coalesce(sum(e.emp_salary), 0) as totalSalary,
+           round(coalesce(avg(e.emp_salary), 0), 2) as avgSalary
+    from dept d
+    left join emp e on e.dept_id = d.dept_id
+    group by d.dept_id, d.dept_name
+    order by d.dept_id
+  </select>
+
+  <select id="selectClassStats" resultMap="ClassStatResultMap">
+    select c.cId as cId,
+           c.className as className,
+           c.classCode as classCode,
+           count(s.stuId) as studentCount
+    from classes c
+    left join student s on s.cId = c.cId
+    group by c.cId, c.className, c.classCode
+    order by c.cId
+  </select>
+
+  <select id="selectStudentGender" resultMap="GenderStatResultMap">
+    select coalesce(sum(case when sex = '男' then 1 else 0 end), 0) as male,
+           coalesce(sum(case when sex = '女' then 1 else 0 end), 0) as female
+    from student
+  </select>
+</mapper>

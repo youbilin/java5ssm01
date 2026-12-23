@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssm.demo.mapper.EmpMapper">
+
+  <resultMap id="EmpVOResultMap" type="com.ssm.demo.vo.EmpVO">
+    <id column="emp_id" jdbcType="INTEGER" property="empId"/>
+    <result column="emp_name" jdbcType="VARCHAR" property="empName"/>
+    <result column="emp_sex" jdbcType="INTEGER" property="empSex"/>
+    <result column="emp_address" jdbcType="VARCHAR" property="empAddress"/>
+    <result column="emp_age" jdbcType="INTEGER" property="empAge"/>
+    <result column="emp_salary" jdbcType="DECIMAL" property="empSalary"/>
+    <result column="emp_birth" jdbcType="TIMESTAMP" property="empBirth"/>
+    <result column="dept_id" jdbcType="INTEGER" property="deptId"/>
+    <result column="dept_name" jdbcType="VARCHAR" property="deptName"/>
+  </resultMap>
+
+  <sql id="Emp_Column_List">
+    e.emp_id, e.emp_name, e.emp_sex, e.emp_address, e.emp_age, e.emp_salary, e.emp_birth, e.dept_id, d.dept_name
+  </sql>
+
+  <!-- 分页 + 关键字 + 部门筛选，左连接部门表带出部门名称 -->
+  <select id="selectByPage" resultMap="EmpVOResultMap">
+    select <include refid="Emp_Column_List"/>
+    from emp e
+    left join dept d on e.dept_id = d.dept_id
+    <where>
+      <if test="keyword != null and keyword != ''">
+        (e.emp_name like concat('%', #{keyword}, '%')
+          or e.emp_address like concat('%', #{keyword}, '%'))
+      </if>
+      <if test="deptId != null">
+        and e.dept_id = #{deptId,jdbcType=INTEGER}
+      </if>
+    </where>
+    order by e.emp_id
+  </select>
+
+  <select id="selectById" parameterType="java.lang.Integer" resultMap="EmpVOResultMap">
+    select <include refid="Emp_Column_List"/>
+    from emp e
+    left join dept d on e.dept_id = d.dept_id
+    where e.emp_id = #{empId,jdbcType=INTEGER}
+  </select>
+
+  <insert id="insert" parameterType="com.ssm.demo.domain.Emp"
+          useGeneratedKeys="true" keyProperty="empId" keyColumn="emp_id">
+    insert into emp (emp_name, emp_sex, emp_address, emp_age, emp_salary, emp_birth, dept_id)
+    values (#{empName,jdbcType=VARCHAR}, #{empSex,jdbcType=INTEGER}, #{empAddress,jdbcType=VARCHAR},
+            #{empAge,jdbcType=INTEGER}, #{empSalary,jdbcType=DECIMAL},
+            #{empBirth,jdbcType=TIMESTAMP}, #{deptId,jdbcType=INTEGER})
+  </insert>
+
+  <update id="updateById" parameterType="com.ssm.demo.domain.Emp">
+    update emp
+    set emp_name = #{empName,jdbcType=VARCHAR},
+        emp_sex = #{empSex,jdbcType=INTEGER},
+        emp_address = #{empAddress,jdbcType=VARCHAR},
+        emp_age = #{empAge,jdbcType=INTEGER},
+        emp_salary = #{empSalary,jdbcType=DECIMAL},
+        emp_birth = #{empBirth,jdbcType=TIMESTAMP},
+        dept_id = #{deptId,jdbcType=INTEGER}
+    where emp_id = #{empId,jdbcType=INTEGER}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.Integer">
+    delete from emp where emp_id = #{empId,jdbcType=INTEGER}
+  </delete>
+</mapper>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssm.demo.mapper.DeptMapper">
+
+  <resultMap id="DeptResultMap" type="com.ssm.demo.domain.Dept">
+    <id column="dept_id" jdbcType="INTEGER" property="deptId"/>
+    <result column="dept_name" jdbcType="VARCHAR" property="deptName"/>
+    <result column="dept_remark" jdbcType="VARCHAR" property="deptRemark"/>
+  </resultMap>
+
+  <resultMap id="DeptVOResultMap" type="com.ssm.demo.vo.DeptVO">
+    <id column="dept_id" jdbcType="INTEGER" property="deptId"/>
+    <result column="dept_name" jdbcType="VARCHAR" property="deptName"/>
+    <result column="dept_remark" jdbcType="VARCHAR" property="deptRemark"/>
+    <result column="empCount" jdbcType="INTEGER" property="empCount"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    d.dept_id, d.dept_name, d.dept_remark
+  </sql>
+
+  <!-- 分页 + 关键字查询，子查询统计部门员工人数 -->
+  <select id="selectByPage" resultMap="DeptVOResultMap">
+    select d.dept_id, d.dept_name, d.dept_remark,
+           (select count(*) from emp e where e.dept_id = d.dept_id) as empCount
+    from dept d
+    <where>
+      <if test="keyword != null and keyword != ''">
+        (d.dept_name like concat('%', #{keyword}, '%')
+          or d.dept_remark like concat('%', #{keyword}, '%'))
+      </if>
+    </where>
+    order by d.dept_id
+  </select>
+
+  <!-- 下拉选项 -->
+  <select id="selectAll" resultMap="DeptResultMap">
+    select <include refid="Base_Column_List"/>
+    from dept d
+    order by d.dept_id
+  </select>
+
+  <select id="selectById" parameterType="java.lang.Integer" resultMap="DeptResultMap">
+    select <include refid="Base_Column_List"/>
+    from dept d
+    where d.dept_id = #{deptId,jdbcType=INTEGER}
+  </select>
+
+  <insert id="insert" parameterType="com.ssm.demo.domain.Dept"
+          useGeneratedKeys="true" keyProperty="deptId" keyColumn="dept_id">
+    insert into dept (dept_name, dept_remark)
+    values (#{deptName,jdbcType=VARCHAR}, #{deptRemark,jdbcType=VARCHAR})
+  </insert>
+
+  <update id="updateById" parameterType="com.ssm.demo.domain.Dept">
+    update dept
+    set dept_name = #{deptName,jdbcType=VARCHAR},
+        dept_remark = #{deptRemark,jdbcType=VARCHAR}
+    where dept_id = #{deptId,jdbcType=INTEGER}
+  </update>
+
+  <delete id="deleteById" parameterType="java.lang.Integer">
+    delete from dept where dept_id = #{deptId,jdbcType=INTEGER}
+  </delete>
+
+  <select id="countByDeptId" parameterType="java.lang.Integer" resultType="int">
+    select count(*) from emp where dept_id = #{deptId,jdbcType=INTEGER}
+  </select>
+</mapper>
