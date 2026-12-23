@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-t-theme="light" data-t-accent="ink">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>SSM 学生管理系统</title>
+    <script>
+      // 在首屏渲染前应用本地保存的主题，避免闪烁
+      (function () {
+        try {
+          var theme = localStorage.getItem('ssm_theme')
+          var accent = localStorage.getItem('ssm_accent')
+          if (theme === 'dark' || theme === 'light') {
+            document.documentElement.setAttribute('data-t-theme', theme)
+          }
+          if (accent === 'ink' || accent === 'blue' || accent === 'sage') {
+            document.documentElement.setAttribute('data-t-accent', accent)
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

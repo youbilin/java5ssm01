@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Density Modes — Crisp Architectural Scaling
+   ========================================================================== */
+
+[data-t-density="compact"] {
+  --t-control-h-sm: 24px;
+  --t-control-h-md: 28px;
+  --t-control-h-lg: 34px;
+  --t-control-px-sm: 8px;
+  --t-control-px-md: 11px;
+  --t-control-px-lg: 14px;
+  --t-card-pad: 14px;
+  --t-radius-sm: 4px;
+  --t-radius-md: 5px;
+  --t-radius-lg: 7px;
+  --t-radius-xl: 8px;
+}
+
+[data-t-density="default"] {
+  --t-control-h-sm: 28px;
+  --t-control-h-md: 32px;
+  --t-control-h-lg: 38px;
+  --t-control-px-sm: 10px;
+  --t-control-px-md: 13px;
+  --t-control-px-lg: 16px;
+  --t-card-pad: 18px;
+}
+
+[data-t-density="comfortable"] {
+  --t-control-h-sm: 32px;
+  --t-control-h-md: 36px;
+  --t-control-h-lg: 42px;
+  --t-control-px-sm: 12px;
+  --t-control-px-md: 16px;
+  --t-control-px-lg: 20px;
+  --t-card-pad: 22px;
+  --t-radius-sm: 6px;
+  --t-radius-md: 7px;
+  --t-radius-lg: 9px;
+  --t-radius-xl: 12px;
+}

@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Layer 2 · Semantic Tokens (Zero-Blur Crisp Keyline Precision)
+   Eliminates blurry AI drop-shadow smog and glossy plastic top stripes.
+   Depth comes purely from crisp 1px borders, 0px-blur bottom keylines,
+   tonal surface steps, and 480Hz spring physics.
+   ========================================================================== */
+
+:where(:root, [data-t-theme]) {
+  color-scheme: light dark;
+
+  /* Crisp Tonal Surface Ladder */
+  --t-bg-canvas: light-dark(#F7F7F8, #0D0D10);
+  --t-bg-sidebar: light-dark(#F3F3F6, #111114);
+  --t-bg-surface: light-dark(#FFFFFF, #151519);
+  --t-bg-elevated: light-dark(#FFFFFF, #1B1B21);
+  --t-bg-sunken: light-dark(#EFEFF2, #1D1D23);
+  --t-bg-sunken-hover: light-dark(#E7E7EC, #24242C);
+  --t-bg-hover: light-dark(rgba(17, 17, 19, 0.048), rgba(255, 255, 255, 0.06));
+
+  /* Foreground Ink Ladder */
+  --t-fg-primary: light-dark(#141416, #F2F2F5);
+  --t-fg-secondary: light-dark(#5E5E68, #9A9AA6);
+  --t-fg-muted: light-dark(#92929E, #63636F);
+
+  /* Crisp 1px Structural Borders (Zero Smog) */
+  --t-hairline: light-dark(#E5E5EA, #25252C);
+  --t-hairline-control: light-dark(#D8D8DF, #2E2E37);
+  --t-hairline-bottom: light-dark(#C5C5CE, #1A1A20);
+  --t-hairline-strong: light-dark(#B8B8C4, #3E3E4A);
+  --t-divider: light-dark(#ECECF0, #222229);
+
+  /* Accent & Primary Button — Pure Matte Solid + 0px-Blur Crisp Keyline */
+  --t-accent: light-dark(#18181B, #F2F2F5);
+  --t-accent-fg: light-dark(#FFFFFF, #121215);
+  --t-accent-ring: color-mix(in oklch, var(--t-accent) 20%, transparent);
+
+  --t-btn-pri-bg: light-dark(#18181B, #F2F2F5);
+  --t-btn-pri-bg-hover: light-dark(#27272C, #FFFFFF);
+  --t-btn-pri-bg-active: light-dark(#09090B, #DCDCE4);
+  --t-btn-pri-edge: light-dark(#09090B, #C6C6D0);
+  --t-btn-pri-shadow:
+    inset 0 0 0 1px var(--t-btn-pri-edge),
+    0 1px 0 rgba(0, 0, 0, 0.22);
+  --t-btn-pri-shadow-down:
+    inset 0 0 0 1px var(--t-btn-pri-edge);
+
+  /* Secondary Button — Pure Crisp Surface + Delicate 1px Bottom Step */
+  --t-btn-sec-bg: light-dark(#FFFFFF, #202027);
+  --t-btn-sec-bg-hover: light-dark(#F9F9FB, #26262F);
+  --t-btn-sec-bg-active: light-dark(#F1F1F5, #1A1A20);
+  --t-btn-sec-lip: light-dark(rgba(17, 17, 19, 0.085), rgba(0, 0, 0, 0.38));
+  --t-shadow-control:
+    inset 0 0 0 1px var(--t-hairline-control),
+    0 1px 0 var(--t-btn-sec-lip);
+  --t-shadow-control-hover:
+    inset 0 0 0 1px var(--t-hairline-strong),
+    0 1px 0 var(--t-btn-sec-lip);
+  --t-shadow-control-down:
+    inset 0 0 0 1px var(--t-hairline-control);
+
+  /* Active Pill (Segmented / Sidebar) — Crisp 1px Frame + Clear Contrast */
+  --t-pill-bg: light-dark(#FFFFFF, #262630);
+  --t-pill-lip: light-dark(rgba(17, 17, 19, 0.12), rgba(0, 0, 0, 0.52));
+  --t-shadow-pill:
+    inset 0 0 0 1px light-dark(#CFCFD9, #3C3C4A),
+    0 1px 2px var(--t-pill-lip);
+
+  /* Semantic Status Colors */
+  --t-success: light-dark(#15803D, #22C55E);
+  --t-success-bg: light-dark(#16A34A, #22C55E);
+  --t-success-fg: light-dark(#FFFFFF, #071A0E);
+  --t-success-edge: light-dark(#15803D, #16A34A);
+  --t-success-shadow:
+    inset 0 0 0 1px var(--t-success-edge),
+    0 1px 0 rgba(0, 0, 0, 0.22);
+  --t-warning: light-dark(#D97706, #F59E0B);
+  --t-danger: light-dark(#DC2626, #EF4444);
+  --t-danger-bg: light-dark(#DC2626, #EF4444);
+  --t-danger-bg-hover: light-dark(#B91C1C, #F87171);
+  --t-danger-bg-active: light-dark(#991B1B, #DC2626);
+  --t-danger-fg: #FFFFFF;
+  --t-danger-edge: light-dark(#B91C1C, #DC2626);
+  --t-danger-shadow:
+    inset 0 0 0 1px var(--t-danger-edge),
+    0 1px 0 rgba(0, 0, 0, 0.22);
+  --t-danger-shadow-down:
+    inset 0 0 0 1px var(--t-danger-edge);
+
+  /* Switch, Slider & Knobs — Clean Matte, 0px-Blur Crisp Edge */
+  --t-track-off: light-dark(#DFDFE5, #2A2A33);
+  --t-track-shadow: transparent;
+  --t-knob-bg: light-dark(#FFFFFF, #D4D4DC);
+  --t-knob-border: light-dark(rgba(17, 17, 19, 0.14), rgba(0, 0, 0, 0.45));
+  --t-shadow-knob:
+    0 0 0 1px var(--t-knob-border),
+    0 1px 0 var(--t-knob-border);
+
+  /* Static Cards & Windows — Zero Blurry Cloud, Pure 1px Crisp Architecture */
+  --t-card-lip: light-dark(rgba(17, 17, 19, 0.05), rgba(0, 0, 0, 0.45));
+  --t-shadow-card:
+    0 0 0 1px var(--t-hairline),
+    0 1px 0 var(--t-card-lip);
+
+  /* Floating Top-Layer Modals Only — Grounded 3-Tier Architectural Depth */
+  --t-dialog-ambient: light-dark(rgba(17, 17, 19, 0.16), rgba(0, 0, 0, 0.65));
+  --t-shadow-dialog:
+    0 0 0 1px light-dark(rgba(17, 17, 19, 0.12), rgba(255, 255, 255, 0.13)),
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.10)),
+    0 4px 10px -2px light-dark(rgba(17, 17, 19, 0.10), rgba(0, 0, 0, 0.45)),
+    0 18px 36px -8px light-dark(rgba(17, 17, 19, 0.18), rgba(0, 0, 0, 0.62)),
+    0 38px 72px -16px light-dark(rgba(17, 17, 19, 0.22), rgba(0, 0, 0, 0.78));
+
+  --t-shadow-popover:
+    0 0 0 1px var(--t-hairline-control),
+    0 10px 24px -10px var(--t-dialog-ambient);
+
+  --t-tooltip-bg: light-dark(#18181B, #272730);
+  --t-tooltip-fg: #F7F7F9;
+  --t-tooltip-edge: light-dark(#09090B, #3A3A47);
+  --t-tooltip-shadow:
+    inset 0 0 0 1px var(--t-tooltip-edge),
+    0 6px 16px -8px var(--t-dialog-ambient);
+
+  --t-scrim: light-dark(rgba(17, 17, 19, 0.34), rgba(0, 0, 0, 0.66));
+  --t-hover-fill: var(--t-bg-hover);
+  --t-active-fill: light-dark(rgba(17, 17, 19, 0.08), rgba(255, 255, 255, 0.10));
+  --t-focus-ring: 0 0 0 2px var(--t-bg-surface), 0 0 0 3.5px var(--t-accent);
+
+  /* Field Focus Ambient Glow — Crisp 1px Edge + Soft Optical Halo */
+  --t-field-focus-border: light-dark(#3B82F6, #E4E4EE);
+  --t-field-glow-ring: light-dark(rgba(59, 130, 246, 0.16), rgba(242, 242, 245, 0.15));
+  --t-field-glow-bloom: light-dark(rgba(59, 130, 246, 0.24), rgba(242, 242, 245, 0.20));
+  --t-shadow-field-focus:
+    inset 0 0 0 1px var(--t-field-focus-border),
+    0 0 0 3px var(--t-field-glow-ring),
+    0 0 12px 0 var(--t-field-glow-bloom);
+
+  --t-field-invalid-ring: color-mix(in oklch, var(--t-danger) 17%, transparent);
+  --t-field-invalid-bloom: color-mix(in oklch, var(--t-danger) 24%, transparent);
+  --t-shadow-field-invalid-focus:
+    inset 0 0 0 1px var(--t-danger),
+    0 0 0 3px var(--t-field-invalid-ring),
+    0 0 12px 0 var(--t-field-invalid-bloom);
+
+  /* Scrollbars — crisp opaque matte thumb, zero translucency */
+  --t-scrollbar-thumb: light-dark(#B6B6C2, #484856);
+  --t-scrollbar-thumb-hover: light-dark(#8E8E9E, #636375);
+  --t-scrollbar-thumb-active: light-dark(#6C6C7D, #7E7E92);
+  --t-scrollbar-track-hover: light-dark(rgba(17, 17, 19, 0.045), rgba(255, 255, 255, 0.05));
+  --t-scrollbar-size: 12px;
+}
+
+[data-t-theme="light"] { color-scheme: light; }
+[data-t-theme="dark"] {
+  color-scheme: dark;
+  --t-accent: #F2F2F5;
+  --t-accent-fg: #121215;
+  --t-btn-pri-bg: #F2F2F5;
+  --t-btn-pri-bg-hover: #FFFFFF;
+  --t-btn-pri-bg-active: #DCDCE4;
+  --t-btn-pri-edge: #A8A8B6;
+  --t-field-focus-border: #E4E4EE;
+  --t-field-glow-ring: rgba(242, 242, 245, 0.16);
+  --t-field-glow-bloom: rgba(242, 242, 245, 0.22);
+}
+
+[data-t-accent="blue"] {
+  --t-accent: light-dark(#246BEB, #3B82F6);
+  --t-accent-fg: #FFFFFF;
+  --t-btn-pri-bg: light-dark(#246BEB, #3B82F6);
+  --t-btn-pri-bg-hover: light-dark(#1D5FD9, #4F8FF7);
+  --t-btn-pri-bg-active: light-dark(#174EC2, #2563EB);
+  --t-btn-pri-edge: light-dark(#174BB0, #1D56B8);
+  --t-field-focus-border: light-dark(#246BEB, #3B82F6);
+  --t-field-glow-ring: light-dark(rgba(36, 107, 235, 0.18), rgba(59, 130, 246, 0.24));
+  --t-field-glow-bloom: light-dark(rgba(36, 107, 235, 0.26), rgba(59, 130, 246, 0.32));
+}
+[data-t-theme="dark"][data-t-accent="blue"] {
+  --t-accent: #3B82F6;
+  --t-accent-fg: #FFFFFF;
+  --t-btn-pri-bg: #3B82F6;
+  --t-btn-pri-bg-hover: #4F8FF7;
+  --t-btn-pri-bg-active: #2563EB;
+  --t-btn-pri-edge: #1D56B8;
+  --t-field-focus-border: #3B82F6;
+  --t-field-glow-ring: rgba(59, 130, 246, 0.24);
+  --t-field-glow-bloom: rgba(59, 130, 246, 0.32);
+}
+
+[data-t-accent="sage"] {
+  --t-accent: light-dark(#15803D, #22C55E);
+  --t-accent-fg: #FFFFFF;
+  --t-btn-pri-bg: light-dark(#15803D, #22C55E);
+  --t-btn-pri-bg-hover: light-dark(#126E34, #34D26D);
+  --t-btn-pri-bg-active: light-dark(#0F5D2B, #16A34A);
+  --t-btn-pri-edge: light-dark(#0E5A2A, #15803D);
+  --t-field-focus-border: light-dark(#15803D, #22C55E);
+  --t-field-glow-ring: light-dark(rgba(21, 128, 61, 0.17), rgba(34, 197, 94, 0.22));
+  --t-field-glow-bloom: light-dark(rgba(21, 128, 61, 0.24), rgba(34, 197, 94, 0.30));
+}
+[data-t-theme="dark"][data-t-accent="sage"] {
+  --t-accent: #22C55E;
+  --t-accent-fg: #0D1F12;
+  --t-btn-pri-bg: #22C55E;
+  --t-btn-pri-bg-hover: #34D26D;
+  --t-btn-pri-bg-active: #16A34A;
+  --t-btn-pri-edge: #15803D;
+  --t-field-focus-border: #22C55E;
+  --t-field-glow-ring: rgba(34, 197, 94, 0.22);
+  --t-field-glow-bloom: rgba(34, 197, 94, 0.30);
+}

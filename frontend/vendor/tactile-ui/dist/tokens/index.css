@@ -1,0 +1,102 @@
+@import './primitives.css';
+@import './motion.css';
+@import './semantic.css';
+@import './density.css';
+
+/* Opt-in matte native scrollbars for any scroller */
+@supports not selector(::-webkit-scrollbar) {
+  :where([data-t-scrollbar]) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--t-scrollbar-thumb) transparent;
+  }
+}
+:where([data-t-scrollbar])::-webkit-scrollbar {
+  width: var(--t-scrollbar-size);
+  height: var(--t-scrollbar-size);
+}
+:where([data-t-scrollbar])::-webkit-scrollbar-thumb {
+  background: var(--t-scrollbar-thumb);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+:where([data-t-scrollbar])::-webkit-scrollbar-thumb:hover {
+  background-color: var(--t-scrollbar-thumb-hover);
+}
+:where([data-t-scrollbar])::-webkit-scrollbar-thumb:active {
+  background-color: var(--t-scrollbar-thumb-active);
+}
+:where([data-t-scrollbar])::-webkit-scrollbar-track {
+  background: transparent;
+}
+:where([data-t-scrollbar])::-webkit-scrollbar-button,
+:where([data-t-scrollbar])::-webkit-scrollbar-corner {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Lightweight FOUC guard before custom elements upgrade */
+:where(
+  t-button,
+  t-switch,
+  t-checkbox,
+  t-slider,
+  t-input,
+  t-tabs,
+  t-tab,
+  t-tab-panel,
+  t-card,
+  t-badge,
+  t-collapse,
+  t-select,
+  t-option,
+  t-menu,
+  t-menu-item,
+  t-menu-separator,
+  t-tooltip,
+  t-radio-group,
+  t-radio,
+  t-progress,
+  t-drawer,
+  t-textarea,
+  t-number-input,
+  t-popover,
+  t-avatar,
+  t-avatar-group,
+  t-skeleton,
+  t-alert,
+  t-kbd,
+  t-dialog,
+  t-toast,
+  t-scroll-area,
+  t-separator,
+  t-breadcrumb,
+  t-breadcrumb-item,
+  t-pagination,
+  t-tag,
+  t-spinner,
+  t-steps,
+  t-step,
+  t-command,
+  t-command-group,
+  t-command-item,
+  t-combobox,
+  t-context-menu,
+  t-pin-input,
+  t-calendar,
+  t-date-picker,
+  t-upload,
+  t-color-picker,
+  t-rating,
+  t-table,
+  t-tree,
+  t-tree-item,
+  t-split-pane,
+  t-timeline,
+  t-timeline-item,
+  t-empty,
+  t-carousel
+):not(:defined) {
+  visibility: hidden;
+}

@@ -1,0 +1,24 @@
+/* ==========================================================================
+   Layer 2 · Motion Tokens
+   Color/opacity transitions use crisp deceleration; all spatial/scale motion
+   runs on the real-time 480Hz continuous-velocity SpringController using
+   --t-spring-stiffness / --t-spring-damping / --t-spring-mass.
+   ========================================================================== */
+
+:where(:root, [data-t-theme]) {
+  --t-dur-fast: 150ms;
+  --t-dur-normal: 220ms;
+  --t-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* High-resolution critically-near-damped curve for native @starting-style overlays */
+  --t-dur-surface: 340ms;
+  --t-spring-surface: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root, [data-t-theme]) {
+    --t-dur-fast: 1ms;
+    --t-dur-normal: 1ms;
+    --t-dur-surface: 1ms;
+  }
+}

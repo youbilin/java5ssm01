@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Layer 1 · Primitive Tokens
+   Crisp architectural radii (4px–10px, never bloated), clean optical typography,
+   and 480Hz real-time spring physics parameters.
+   ========================================================================== */
+
+:where(:root, [data-t-theme]) {
+  /* Spring Physics Parameters (consumed by real-time 480Hz SpringController) */
+  --t-spring-stiffness: 400;
+  --t-spring-damping: 33;
+  --t-spring-mass: 1;
+  --t-motion-speed: 1;
+
+  /* Typography */
+  --t-font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter',
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+    system-ui, sans-serif;
+  --t-font-mono:
+    'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --t-text-xs: 0.75rem;      /* 12px */
+  --t-text-sm: 0.8125rem;    /* 13px */
+  --t-text-md: 0.875rem;     /* 14px */
+  --t-text-lg: 0.9375rem;    /* 15px */
+  --t-text-xl: 1.125rem;     /* 18px */
+
+  --t-leading-tight: 1.25;
+  --t-leading-normal: 1.45;
+  --t-leading-relaxed: 1.6;
+
+  --t-tracking-tight: -0.02em;
+  --t-tracking-normal: -0.008em;
+
+  /* Spacing scale */
+  --t-space-1: 4px;
+  --t-space-2: 8px;
+  --t-space-2-5: 10px;
+  --t-space-3: 12px;
+  --t-space-4: 16px;
+  --t-space-5: 20px;
+  --t-space-6: 24px;
+
+  /* Crisp, restrained architectural radii (zero puffy/over-rounded feel) */
+  --t-radius-xs: 4px;
+  --t-radius-sm: 5px;
+  --t-radius-md: 6px;
+  --t-radius-lg: 8px;
+  --t-radius-xl: 10px;
+  --t-radius-pill: 9999px;
+
+  /* Control geometry */
+  --t-control-h-sm: 28px;
+  --t-control-h-md: 32px;
+  --t-control-h-lg: 38px;
+  --t-control-h: var(--t-control-h-md);
+  --t-control-px-sm: 10px;
+  --t-control-px-md: 13px;
+  --t-control-px-lg: 16px;
+  --t-card-pad: 18px;
+}
