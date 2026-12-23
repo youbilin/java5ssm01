@@ -102,14 +102,14 @@ flowchart TB
       SV["Service 层<br/>参数校验 · 唯一性 / 存在性校验 · 删除保护 · 统计聚合"]
       M["Mapper 层 · MyBatis XML<br/>PageHelper 分页"]
       C --> SV --> M
-      S -. "同源托管" .-> C
+      S -.->|同源托管| C
     end
 
     subgraph DB["容器 java5ssm-mysql · 端口 3306"]
       direction TB
       MY[("MySQL 8.0 · 数据库 java5db<br/>userinfo / classes / student / dept / emp")]
       INIT["docker/mysql/init/01-init.sql<br/>首次创建空数据卷时执行"]
-      INIT -. "初始化" .-> MY
+      INIT -.->|初始化| MY
     end
 
     VOL[("命名卷 java5ssm-mysql-data")]
