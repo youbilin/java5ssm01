@@ -1,0 +1,19 @@
+# 构建镜像时不需要发送给 Docker 引擎的内容（减小构建上下文、避免缓存失效）
+target/
+.idea/
+.vscode/
+.git/
+.gitignore
+*.iml
+*.md
+.env
+.env.*
+docker-compose*.yml
+docker/
+logs/
+*.log
+
+# 前端依赖与本地构建产物：镜像内会重新 npm ci / npm run build
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/

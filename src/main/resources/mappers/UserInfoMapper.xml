@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ssm.demo.mapper.UserInfoMapper">
+
+  <resultMap id="BaseResultMap" type="com.ssm.demo.domain.UserInfo">
+    <id column="userId" jdbcType="INTEGER" property="userid"/>
+    <result column="userName" jdbcType="VARCHAR" property="username"/>
+    <result column="password" jdbcType="VARCHAR" property="password"/>
+    <result column="remark" jdbcType="VARCHAR" property="remark"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    userId, userName, password, remark
+  </sql>
+
+  <!-- 按主键删除用户 -->
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from userinfo
+    where userId = #{userid,jdbcType=INTEGER}
+  </delete>
+
+  <!-- 新增用户，useGeneratedKeys 把自增主键回写到实体 userid 属性 -->
+  <insert id="insert" parameterType="com.ssm.demo.domain.UserInfo"
+          useGeneratedKeys="true" keyProperty="userid" keyColumn="userId">
+    insert into userinfo (userName, password, remark)
+    values (#{username,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR})
+  </insert>
+
+  <!-- 按主键更新用户 -->
+  <update id="updateByPrimaryKey" parameterType="com.ssm.demo.domain.UserInfo">
+    update userinfo
+    set userName = #{username,jdbcType=VARCHAR},
+        password = #{password,jdbcType=VARCHAR},
+        remark = #{remark,jdbcType=VARCHAR}
+    where userId = #{userid,jdbcType=INTEGER}
+  </update>
+
+  <!-- 按主键查询 -->
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from userinfo
+    where userId = #{userid,jdbcType=INTEGER}
+  </select>
+
+  <!-- 按用户名精确查询 -->
+  <select id="selectByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from userinfo
+    where userName = #{userName,jdbcType=VARCHAR}
+  </select>
+
+  <!-- 查询全部 -->
+  <select id="selectAll" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from userinfo
+    order by userId
+  </select>
+
+  <!-- 按关键字分页查询（PageHelper 会自动拼接 limit 并统计总数） -->
+  <select id="selectByPage" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from userinfo
+    <where>
+      <if test="keyword != null and keyword != ''">
+        (userName like concat('%', #{keyword}, '%') or remark like concat('%', #{keyword}, '%'))
+      </if>
+    </where>
+    order by userId
+  </select>
+
+  <!-- 登录 -->
+  <select id="login" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from userinfo
+    where userName = #{username,jdbcType=VARCHAR}
+      and password = #{password,jdbcType=VARCHAR}
+  </select>
+</mapper>

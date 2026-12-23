@@ -1,0 +1,46 @@
+### 构建产物 ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### 前端依赖与构建产物（tactile-ui 的 dist 已随 frontend/vendor 一起提交） ###
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.log
+
+### 环境变量（本地私有配置，不提交） ###
+.env
+
+### 日志 ###
+logs/
+*.log
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse / STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+### VS Code ###
+.vscode/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+### 系统文件 ###
+.DS_Store
+Thumbs.db
